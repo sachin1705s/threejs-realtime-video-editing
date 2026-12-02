@@ -1,0 +1,84 @@
+[
+  {
+    "model": "reactor/eden-live",
+    "ok": true,
+    "connectSec": 4.4,
+    "inputs": [
+      "source_video"
+    ],
+    "outputs": [
+      "main_video",
+      "draft_video"
+    ],
+    "commands": 8,
+    "phase": "live",
+    "startSec": 4.1,
+    "video": {
+      "videos": 1,
+      "w": 1280,
+      "h": 704,
+      "decoded": 184,
+      "framesIn6s": 63
+    }
+  },
+  {
+    "model": "reactor/sana-streaming",
+    "ok": true,
+    "connectSec": 4.4,
+    "inputs": [
+      "camera"
+    ],
+    "outputs": [
+      "main_video"
+    ],
+    "commands": 7,
+    "phase": "live",
+    "startSec": 1.2,
+    "video": {
+      "videos": 1,
+      "w": 1280,
+      "h": 704,
+      "decoded": 65,
+      "framesIn6s": 24
+    }
+  },
+  {
+    "model": "reactor/lingbot-world-2",
+    "ok": true,
+    "connectSec": 4.4,
+    "inputs": [],
+    "outputs": [
+      "main_video"
+    ],
+    "commands": 16,
+    "phase": "live",
+    "startSec": 3.4,
+    "drove": true,
+    "video": {
+      "videos": 1,
+      "w": 1664,
+      "h": 960,
+      "decoded": 933,
+      "framesIn6s": 318
+    }
+  },
+  {
+    "model": "reactor/helios",
+    "ok": true,
+    "connectSec": 4.7,
+    "inputs": [],
+    "outputs": [
+      "main_video"
+    ],
+    "commands": 14,
+    "phase": "live",
+    "startSec": 3.4,
+    "video": {
+      "videos": 1,
+      "w": 1280,
+      "h": 768,
+      "decoded": 252,
+      "framesIn6s": 112
+    }
+  }
+]

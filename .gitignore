@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+recordings/
+test-results/*.png
+scripts/probe-results.json
+AGENTS.md
