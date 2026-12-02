@@ -2,12 +2,12 @@
 // its tracks and commands → you call them). A preset only bundles the start-up sequence and
 // key bindings a model's docs recommend, so a demo can start it in one call.
 import type { KeyBinding } from "./controls";
-import type { ReactorThreeSession } from "./session";
+import { until, type ReactorThreeSession } from "./session";
 
 export interface PresetContext {
   /** Text describing the world or the edit. */
   prompt: string;
-  /** An image: a reference (EdenLive), a starting frame (LingBot), or a conditioning image. */
+  /** An image: a reference (EdenLive, Vidu and X2), or a conditioning image. */
   image?: Blob;
   /** The scene's video track, for models that read video. */
   sceneTrack?: MediaStreamTrack;
@@ -64,39 +64,39 @@ export const PRESETS: Record<string, Preset> = {
     restyle: (s, prompt) => s.command("set_prompt", { prompt }).then(() => {}),
   },
 
-  "reactor/lingbot-world-2": {
-    model: "reactor/lingbot-world-2",
-    label: "LingBot World 2: an explorable world inside your scene",
-    mode: "model-to-scene",
-    needs: ["image", "prompt"],
-    async start(s, { prompt, image }) {
-      if (!image) throw new Error("LingBot World 2 needs a starting image");
-      await s.command("set_image", { image: await s.upload(image, "start.png") });
-      await s.command("set_prompt", { prompt });
-      await s.command("start", {});
-    },
-    restyle: (s, prompt) => s.command("set_prompt", { prompt }).then(() => {}),
-    keys: {
-      w: hold("set_move_longitudinal", "move_longitudinal", "forward"),
-      s: hold("set_move_longitudinal", "move_longitudinal", "back"),
-      a: hold("set_move_lateral", "move_lateral", "strafe_left"),
-      d: hold("set_move_lateral", "move_lateral", "strafe_right"),
-      arrowleft: hold("set_look_horizontal", "look_horizontal", "left"),
-      arrowright: hold("set_look_horizontal", "look_horizontal", "right"),
-      arrowup: hold("set_look_vertical", "look_vertical", "up"),
-      arrowdown: hold("set_look_vertical", "look_vertical", "down"),
+  "reactor/vidu-s2-editing": {
+    model: "reactor/vidu-s2-editing",
+    label: "Vidu S2-Editing: restyle your scene from a reference image",
+    mode: "scene-to-model",
+    needs: ["scene", "image"],
+    async start(s, { image, sceneTrack }) {
+      if (!sceneTrack || !image) throw new Error("Vidu S2-Editing needs the scene track and a reference image");
+      // The output track starts paused; resume it each time an edit goes live (per Vidu's docs).
+      let phase = "";
+      s.onMessage((m) => {
+        if (m.type !== "session_state") return;
+        const next = String(m.phase ?? "");
+        if (next === "live" && phase !== "live") void s.reactor.resumeTrack("main_video").catch(() => {});
+        phase = next;
+      });
+      await s.publish(sceneTrack);
+      await s.command("start_edit", { reference_image: await s.upload(image, "reference.png"), editing_type: "style_transfer" });
+      await until(() => phase === "live" || phase === "failed", 90_000, "the Vidu edit to go live");
+      if (phase === "failed") throw new Error("Vidu S2-Editing could not start the edit");
     },
   },
 
-  "reactor/helios": {
-    model: "reactor/helios",
-    label: "Helios: live generated video on a surface in your scene",
-    mode: "model-to-scene",
-    needs: ["prompt"],
-    async start(s, { prompt, image }) {
-      if (image) await s.command("set_image", { image: await s.upload(image, "start.png") });
+  "xmax/x2": {
+    model: "xmax/x2",
+    label: "X2: live video-to-video edit of your scene",
+    mode: "scene-to-model",
+    needs: ["scene", "image", "prompt"],
+    async start(s, { prompt, image, sceneTrack }) {
+      if (!sceneTrack) throw new Error("X2 needs the scene track");
+      await s.publish(sceneTrack);
+      if (image) await s.command("set_reference_image", { reference_image: await s.upload(image, "reference.png") });
+      // X2 has no start command: generation begins once a prompt is set and frames arrive.
       await s.command("set_prompt", { prompt });
-      await s.command("start", {});
     },
     restyle: (s, prompt) => s.command("set_prompt", { prompt }).then(() => {}),
   },

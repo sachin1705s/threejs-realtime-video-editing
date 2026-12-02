@@ -19,17 +19,15 @@ import { styleById } from "@/lib/styles";
 const BlockoutScene = dynamic(() => import("./BlockoutScene"), { ssr: false });
 
 const ANIME = styleById("anime");
-const LINGBOT_PROMPT =
-  "A hand-painted anime village on a bright summer afternoon: cream cottages with terracotta and blue roofs, a sunlit cobblestone lane leading to a white stone tower, lush rounded trees, wildflower meadows and big white cumulus clouds. Third-person view, the small orange figure locked at the exact centre of the frame at constant size and distance. Neither the figure nor the camera moves on its own; arrow-key look-input is the only source of camera motion, arcing the camera around the stationary, centred figure only while held. The figure stands still on the cobblestones while a light breeze stirs the grass and flowers.";
+// X2's documented whole-scene style-transfer prefix, then the scope line (from its prompt guide).
+const X2_STYLE = "视频风格变为参考图指定的风格\n人物、服装和背景统一采用参考图风格。保留原视频的构图、人物动作、空间位置和镜头运动。";
 
+// What each Scene → Model preset starts with. The reference image is the anime village.
 const DEFAULTS: Record<string, { prompt: string; image: boolean }> = {
   "reactor/eden-live": { prompt: ANIME.prompt, image: true },
   "reactor/sana-streaming": { prompt: ANIME.forge, image: false },
-  "reactor/lingbot-world-2": { prompt: LINGBOT_PROMPT, image: true },
-  "reactor/helios": {
-    prompt: "A slow cinematic flight over a hand-painted anime village on a summer afternoon: cream cottages with terracotta roofs, a cobblestone lane, a white stone tower, lush trees and drifting white clouds. Soft cel shading and painterly gouache textures.",
-    image: true,
-  },
+  "reactor/vidu-s2-editing": { prompt: "(Vidu takes no prompt: the reference image sets the style)", image: true },
+  "xmax/x2": { prompt: X2_STYLE, image: true },
 };
 const MODELS = Object.keys(PRESETS);
 
@@ -143,6 +141,12 @@ export default function ModelLab() {
 
   const connect = useCallback(async (name: string) => {
     await disconnect();
+    // Keep the picker and the prompt in step with the model being connected.
+    if (MODELS.includes(name)) {
+      setModel(name);
+      setCustom("");
+    } else setCustom(name);
+    if (DEFAULTS[name]) setPrompt(DEFAULTS[name].prompt);
     setPhase("connecting");
     setMessage(`Connecting to ${name}…`);
     try {
@@ -269,7 +273,7 @@ export default function ModelLab() {
           <select value={model} onChange={(e) => { setModel(e.target.value); setCustom(""); }}>
             {MODELS.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
-          <input type="text" placeholder="…or any owner/name, e.g. reactor/lingbot" value={custom} onChange={(e) => setCustom(e.target.value)} />
+          <input type="text" placeholder="…or any owner/name, e.g. reactor/vidu-s2-editing" value={custom} onChange={(e) => setCustom(e.target.value)} />
           <div className="row">
             <button className="primary" onClick={() => connect(target)} disabled={phase === "connecting" || phase === "starting"}>Connect</button>
             {session.current && <button className="ghost" onClick={disconnect}>Disconnect</button>}

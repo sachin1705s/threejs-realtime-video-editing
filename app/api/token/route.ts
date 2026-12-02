@@ -5,14 +5,12 @@ import { NextResponse } from "next/server";
 //
 // The client may ask for specific models ({ models: [...] }); only models on the server's
 // allowlist are granted. Override the allowlist with REACTOR_MODELS (comma-separated).
+// Models that take a video stream in, so a Three.js scene can drive them.
 const DEFAULT_MODELS = [
   "reactor/eden-live",
   "reactor/sana-streaming",
-  "reactor/lingbot-world-2",
-  "reactor/lingbot",
-  "reactor/helios",
-  "reactor/longlive-v2",
-  "reactor/visko-orbis-stable",
+  "reactor/vidu-s2-editing",
+  "xmax/x2",
 ];
 
 function allowlist() {

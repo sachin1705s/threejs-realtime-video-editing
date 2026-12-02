@@ -2,7 +2,7 @@
   {
     "model": "reactor/eden-live",
     "ok": true,
-    "connectSec": 4.4,
+    "connectSec": 4.3,
     "inputs": [
       "source_video"
     ],
@@ -12,19 +12,20 @@
     ],
     "commands": 8,
     "phase": "live",
-    "startSec": 4.1,
+    "startSec": 3.7,
     "video": {
       "videos": 1,
       "w": 1280,
       "h": 704,
-      "decoded": 184,
+      "decoded": 181,
       "framesIn6s": 63
-    }
+    },
+    "shownModel": "reactor/eden-live"
   },
   {
     "model": "reactor/sana-streaming",
     "ok": true,
-    "connectSec": 4.4,
+    "connectSec": 4.3,
     "inputs": [
       "camera"
     ],
@@ -33,52 +34,58 @@
     ],
     "commands": 7,
     "phase": "live",
-    "startSec": 1.2,
+    "startSec": 0.9,
     "video": {
       "videos": 1,
       "w": 1280,
       "h": 704,
       "decoded": 65,
       "framesIn6s": 24
-    }
+    },
+    "shownModel": "reactor/sana-streaming"
   },
   {
-    "model": "reactor/lingbot-world-2",
-    "ok": true,
-    "connectSec": 4.4,
-    "inputs": [],
-    "outputs": [
-      "main_video"
-    ],
-    "commands": 16,
-    "phase": "live",
-    "startSec": 3.4,
-    "drove": true,
-    "video": {
-      "videos": 1,
-      "w": 1664,
-      "h": 960,
-      "decoded": 933,
-      "framesIn6s": 318
-    }
-  },
-  {
-    "model": "reactor/helios",
+    "model": "reactor/vidu-s2-editing",
     "ok": true,
     "connectSec": 4.7,
-    "inputs": [],
+    "inputs": [
+      "camera"
+    ],
     "outputs": [
       "main_video"
     ],
-    "commands": 14,
+    "commands": 4,
     "phase": "live",
-    "startSec": 3.4,
+    "startSec": 7.2,
     "video": {
       "videos": 1,
-      "w": 1280,
-      "h": 768,
-      "decoded": 252,
-      "framesIn6s": 112
-    }
+      "w": 952,
+      "h": 544,
+      "decoded": 399,
+      "framesIn6s": 148
+    },
+    "shownModel": "reactor/vidu-s2-editing"
+  },
+  {
+    "model": "xmax/x2",
+    "ok": true,
+    "connectSec": 4.9,
+    "inputs": [
+      "source"
+    ],
+    "outputs": [
+      "main_video"
+    ],
+    "commands": 8,
+    "phase": "live",
+    "startSec": 3.5,
+    "video": {
+      "videos": 1,
+      "w": 1472,
+      "h": 832,
+      "decoded": 141,
+      "framesIn6s": 67
+    },
+    "shownModel": "xmax/x2"
   }
 ]

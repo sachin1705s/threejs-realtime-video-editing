@@ -7,7 +7,7 @@ import { installTurnRelay } from "./sandbox-net.mjs";
 
 const models = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["reactor/eden-live", "reactor/sana-streaming", "reactor/lingbot-world-2", "reactor/helios"];
+  : ["reactor/eden-live", "reactor/sana-streaming", "reactor/vidu-s2-editing", "xmax/x2"];
 mkdirSync("test-results", { recursive: true });
 const browser = await chromium.launch(launchOptions());
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
@@ -46,18 +46,12 @@ for (const m of models) {
     if (r.phase === "error") r.message = await page.locator(".status").innerText();
     r.startSec = +((Date.now() - t1) / 1000).toFixed(1);
     await page.waitForTimeout(6000);
-    if (m === "reactor/lingbot-world-2") {
-      // Scene ↔ Model: hold W to drive forward inside the model's world.
-      await page.keyboard.down("w");
-      await page.waitForTimeout(4000);
-      await page.keyboard.up("w");
-      r.drove = true;
-    }
     await page.waitForTimeout(4000);
     const f1 = await frames();
     await page.waitForTimeout(6000);
     const f2 = await frames();
     r.video = { ...f2, framesIn6s: f2.decoded - f1.decoded };
+    r.shownModel = await page.locator(".panel select").first().inputValue();
     await page.screenshot({ path: `test-results/lab-${slug}.png` });
     r.ok = r.phase === "live" && r.video.framesIn6s > 0;
     if (!r.ok) r.debug = await page.evaluate(() => window.__lab.debug());

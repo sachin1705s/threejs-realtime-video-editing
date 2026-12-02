@@ -6,10 +6,10 @@ Stream a 3D scene into any Reactor model that reads video, put any model's live 
 
 | Mode | What happens | Tested with |
 | --- | --- | --- |
-| **Scene → Model** | Your Three.js canvas is the model's input; the model renders the final look | EdenLive, SANA-Streaming |
-| **Model → Scene** | The model's live video becomes a `THREE.VideoTexture` on any surface | LingBot World 2, Helios |
-| **Scene ↔ Model** | Held keys become model commands (e.g. LingBot movement) | LingBot World 2 |
+| **Scene → Model** | Your Three.js canvas is the model's input; the model renders the final look | EdenLive, SANA-Streaming, Vidu S2-Editing, X2 |
 | **Model → Model** | One model prepares another (SANA restyles a frame into EdenLive's reference) | SANA → EdenLive |
+
+It also has generic helpers for output-only models (`modelTexture` puts any model's video on a 3D surface, and `bindKeys` maps keys to commands). The focus, and the tested set, is the four models that take a video stream in.
 
 ## How it stays model-agnostic
 
@@ -22,7 +22,7 @@ session.info
 //   commands: [{ name: "set_prompt", params: [{ name: "prompt", type: "string", required: true }] }, …] }
 ```
 
-`reactor-three` wires itself from that information: it publishes your scene on the model's video input (if it has one), exposes its video outputs as textures, and sends any declared command by name. **Presets** are optional. They only bundle the start-up steps a model's docs recommend (EdenLive's reference image, LingBot's key bindings). Without one, `startModel()` falls back to a generic sequence: publish the scene → `set_image` → `set_prompt` → `start`, using whichever of those the model declares.
+`reactor-three` wires itself from that information: it publishes your scene on the model's video input (if it has one), exposes its video outputs as textures, and sends any declared command by name. **Presets** are optional. They only bundle the start-up steps a model's docs recommend: EdenLive's reference image, Vidu's `start_edit` and resuming its output track, X2's style-transfer prompt. Without one, `startModel()` falls back to a generic sequence: publish the scene → `set_image` → `set_prompt` → `start`, using whichever of those the model declares.
 
 ## Usage
 
@@ -46,8 +46,6 @@ screenMesh.material.map = texture;
 // Any command, by name (refusals throw with the model's reason)
 await session.command("set_prompt", { prompt: "The same village at sunset" });
 
-// Scene ↔ Model
-bindKeys(session, PRESETS["reactor/lingbot-world-2"].keys!);
 ```
 
 Give each session its own track with `scene.fork()`: Reactor stops a published track when that session disconnects.
@@ -71,4 +69,4 @@ Give each session its own track with `scene.fork()`: Reactor stops a published t
 
 ## Tested
 
-`scripts/test-lab.mjs` drives the Model Lab page (`/lab`) against several models with the same generic code path. It checks that each one connects, starts and streams video. Last run: 5/5 passed (EdenLive, SANA, LingBot World 2, Helios, then SANA again). See `test-results/lab-report.json`.
+`scripts/test-lab.mjs` drives the Model Lab page (`/lab`) against several models with the same generic code path. It checks that each one connects, starts and streams video. Last run: 4/4 passed (EdenLive, SANA-Streaming, Vidu S2-Editing, X2). See `test-results/lab-report.json`.
