@@ -2,11 +2,9 @@
 
 Three.js meets real-time video editing models. Your scene is streamed into a model running on [Reactor](https://reactor.inc) (EdenLive, SANA-Streaming, Vidu S2-Editing, X2), and the model sends back live video of that scene restyled from a prompt or a reference image.
 
-| The Three.js scene sent in | SANA-Streaming, "hand-painted anime village" | SANA-Streaming, "cyberpunk street at midnight" |
-| --- | --- | --- |
-| ![Flat-coloured Three.js village](docs/scene.jpg) | ![The same frame restyled as anime](docs/sana-anime.jpg) | ![The same frame restyled as neon rain](docs/sana-neon.jpg) |
+![Four models restyling the same Three.js village, with the plain scene inset in the centre](docs/four-models.jpg)
 
-The two frames on the right are what SANA-Streaming returned for the frame on the left.
+One live frame from each model, all given the same Three.js scene (centre). EdenLive and X2 were also given a reference image and a prompt, SANA-Streaming only a text instruction, and Vidu S2-Editing only a watercolour reference image.
 
 - `streamScene` turns your canvas into a steady video track a model can read.
 - `ReactorThreeSession` connects to a model, reads the tracks and commands it declares, and sends any command by name.
@@ -81,7 +79,7 @@ export async function POST() {
 
 ## Presets
 
-After connecting, `session.info` lists the model's input tracks, output tracks and commands with typed parameters. Presets bundle the start-up steps a model's docs recommend: EdenLive's reference image, Vidu's `start_edit` and resuming its output track, X2's reference image and prompt. Without a preset, `startModel()` publishes the scene, then calls `set_image`, `set_prompt` and `start`, skipping any the model does not declare.
+After connecting, `session.info` lists the model's input tracks, output tracks and commands with typed parameters. Presets bundle the start-up steps a model's docs recommend: EdenLive's reference image, Vidu's `start_edit` and resuming its output track, X2's reference image and prompt. X2 changes little with the style prefix alone: add a line that says what the scene should become, as in the neon frame above. Without a preset, `startModel()` publishes the scene, then calls `set_image`, `set_prompt` and `start`, skipping any the model does not declare.
 
 ## API
 
