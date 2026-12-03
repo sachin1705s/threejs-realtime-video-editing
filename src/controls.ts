@@ -12,7 +12,7 @@ export interface KeyBinding {
 export function bindKeys(session: ReactorThreeSession, map: Record<string, KeyBinding>, target: Window = window) {
   const held = new Set<string>();
   const send = (b: KeyBinding, data: Record<string, unknown>) =>
-    session.command(b.command, data).catch((e) => console.warn("[reactor-three]", e.message));
+    session.command(b.command, data).catch((e) => console.warn("[threejs-realtime-video-editing]", e.message));
   const down = (e: KeyboardEvent) => {
     const k = e.key.toLowerCase();
     const b = map[k];

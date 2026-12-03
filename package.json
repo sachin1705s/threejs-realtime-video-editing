@@ -1,7 +1,7 @@
 {
-  "name": "reactor-three",
+  "name": "threejs-realtime-video-editing",
   "version": "0.1.0",
-  "description": "Connect a Three.js scene to any Reactor real-time video model: stream the scene in, get the model's video back as a texture, send its commands.",
+  "description": "Three.js meets real-time video editing models: stream a 3D scene into a Reactor model (EdenLive, SANA-Streaming, Vidu, X2) and get it back restyled, live.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",

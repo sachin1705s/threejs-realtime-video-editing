@@ -10,8 +10,8 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "reactor-three": ["./src/index.ts"],
-      "reactor-three/server": ["./src/server.ts"]
+      "threejs-realtime-video-editing": ["./src/index.ts"],
+      "threejs-realtime-video-editing/server": ["./src/server.ts"]
     }
   },
   "include": ["src", "examples"]

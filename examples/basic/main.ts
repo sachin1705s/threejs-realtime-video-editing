@@ -1,6 +1,6 @@
 // A plain Three.js scene streamed into a Reactor model, with the model's video shown beside it.
 import * as THREE from "three";
-import { PRESETS, ReactorThreeSession, restyleImage, startModel, streamScene, tokenFrom } from "reactor-three";
+import { PRESETS, ReactorThreeSession, restyleImage, startModel, streamScene, tokenFrom } from "threejs-realtime-video-editing";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const status = (text: string) => ($("status").textContent = text);

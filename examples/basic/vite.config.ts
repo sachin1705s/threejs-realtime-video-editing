@@ -8,7 +8,7 @@ const MODELS = ["reactor/eden-live", "reactor/sana-streaming", "reactor/vidu-s2-
 export default defineConfig(({ mode }) => {
   const apiKey = loadEnv(mode, root, "REACTOR_").REACTOR_API_KEY;
   return {
-    resolve: { alias: { "reactor-three": `${root}src/index.ts` } },
+    resolve: { alias: { "threejs-realtime-video-editing": `${root}src/index.ts` } },
     plugins: [
       {
         // The token route. In a real app this lives on your server.

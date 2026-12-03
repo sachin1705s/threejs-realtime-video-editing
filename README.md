@@ -1,6 +1,12 @@
-# reactor-three
+# threejs-realtime-video-editing
 
-Connect a Three.js scene to any [Reactor](https://reactor.inc) real-time video model.
+Three.js meets real-time video editing models. Your scene is streamed into a model running on [Reactor](https://reactor.inc) (EdenLive, SANA-Streaming, Vidu S2-Editing, X2), and the model sends back live video of that scene restyled from a prompt or a reference image.
+
+| The Three.js scene sent in | SANA-Streaming, "hand-painted anime village" | SANA-Streaming, "cyberpunk street at midnight" |
+| --- | --- | --- |
+| ![Flat-coloured Three.js village](docs/scene.jpg) | ![The same frame restyled as anime](docs/sana-anime.jpg) | ![The same frame restyled as neon rain](docs/sana-neon.jpg) |
+
+The two frames on the right are what SANA-Streaming returned for the frame on the left.
 
 - `streamScene` turns your canvas into a steady video track a model can read.
 - `ReactorThreeSession` connects to a model, reads the tracks and commands it declares, and sends any command by name.
@@ -23,7 +29,7 @@ The package is not on npm yet. Build it here and install it from the folder:
 npm install
 npm run build
 # in your project
-npm install /path/to/reactor-three three @reactor-team/js-sdk
+npm install /path/to/threejs-realtime-video-editing three @reactor-team/js-sdk
 ```
 
 `three` (0.160 or newer) and `@reactor-team/js-sdk` (3.5 or newer) are peer dependencies.
@@ -31,7 +37,7 @@ npm install /path/to/reactor-three three @reactor-team/js-sdk
 ## Usage
 
 ```ts
-import { ReactorThreeSession, streamScene, startModel, modelTexture, tokenFrom } from "reactor-three";
+import { ReactorThreeSession, streamScene, startModel, modelTexture, tokenFrom } from "threejs-realtime-video-editing";
 
 // The renderer needs preserveDrawingBuffer: true
 const scene = streamScene(renderer, { fps: 24 });   // 1280×704 video of your canvas
@@ -60,7 +66,7 @@ The browser needs a short-lived session token. Your API key stays on your server
 
 ```ts
 // e.g. a Next.js route handler, app/api/token/route.ts
-import { mintToken } from "reactor-three/server";
+import { mintToken } from "threejs-realtime-video-editing/server";
 
 export async function POST() {
   const token = await mintToken({
@@ -95,7 +101,7 @@ After connecting, `session.info` lists the model's input tracks, output tracks a
 | `restyleImage({ image, instruction, token })` | Restyles a still through a video-editing model (SANA by default) |
 | `describeCommands(capabilities, openapi)` | Turns a model's schema into typed parameter lists |
 | `tokenFrom(url)` | Client: fetches a session token from your route |
-| `mintToken({ apiKey, models })` | Server (`reactor-three/server`): swaps the API key for a session token |
+| `mintToken({ apiKey, models })` | Server (`threejs-realtime-video-editing/server`): swaps the API key for a session token |
 
 ## Example
 
