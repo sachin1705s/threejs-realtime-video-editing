@@ -1,29 +1,34 @@
 {
-  "name": "eden-blockout",
+  "name": "reactor-three",
   "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
+  "description": "Connect a Three.js scene to any Reactor real-time video model: stream the scene in, get the model's video back as a texture, send its commands.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./server": { "types": "./dist/server.d.ts", "import": "./dist/server.js" }
   },
-  "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "@reactor-models/eden-live": "^2.1.5",
-    "@reactor-models/sana-streaming": "^2.2.2",
-    "@reactor-team/js-sdk": "^3.5.0",
-    "next": "^16.5.0",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "three": "^0.180.0"
+  "files": ["dist", "src"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "example": "vite examples/basic",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@reactor-team/js-sdk": ">=3.5.0",
+    "three": ">=0.160.0"
   },
   "devDependencies": {
+    "@reactor-team/js-sdk": "^3.5.0",
     "@types/node": "^20.19.43",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.180.0",
-    "typescript": "^5.9.3"
-  }
+    "three": "^0.180.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0"
+  },
+  "keywords": ["reactor", "three.js", "world-model", "webrtc", "edenlive", "sana"]
 }

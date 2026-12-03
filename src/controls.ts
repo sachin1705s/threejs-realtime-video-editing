@@ -1,6 +1,6 @@
 // Scene ↔ Model: map held keys to model commands. Works for any model: you name the command
 // and the data to send on press and on release (e.g. LingBot's persistent movement state).
-import type { ReactorThreeSession } from "./session";
+import type { ReactorThreeSession } from "./session.js";
 
 export interface KeyBinding {
   command: string;

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>reactor-three example</title>
+    <style>
+      body { margin: 16px; font: 14px system-ui, sans-serif; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; }
+      canvas, video { width: 640px; height: 352px; background: #000; }
+      input { width: 480px; }
+    </style>
+  </head>
+  <body>
+    <p>
+      <select id="model">
+        <option>reactor/sana-streaming</option>
+        <option>reactor/eden-live</option>
+        <option>reactor/vidu-s2-editing</option>
+        <option>xmax/x2</option>
+      </select>
+      <input id="prompt" value="Turn the scene into a hand-painted anime village on a summer afternoon" />
+      <button id="start">Start</button>
+      <button id="stop" disabled>Stop</button>
+    </p>
+    <p id="status">Not connected. Starting a session bills your Reactor account.</p>
+    <div class="row">
+      <canvas id="scene"></canvas>
+      <video id="out" muted autoplay playsinline></video>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

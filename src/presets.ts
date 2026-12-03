@@ -1,8 +1,8 @@
 // Presets are optional. The session works with any model on its own (connect → it describes
 // its tracks and commands → you call them). A preset only bundles the start-up sequence and
 // key bindings a model's docs recommend, so a demo can start it in one call.
-import type { KeyBinding } from "./controls";
-import { until, type ReactorThreeSession } from "./session";
+import type { KeyBinding } from "./controls.js";
+import { until, type ReactorThreeSession } from "./session.js";
 
 export interface PresetContext {
   /** Text describing the world or the edit. */

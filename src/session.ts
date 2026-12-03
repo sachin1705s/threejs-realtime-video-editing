@@ -1,7 +1,7 @@
 // A model-agnostic session: works with any Reactor model by reading what the model declares
 // at runtime (its tracks and commands) instead of hardcoding a model's API.
 import { Reactor, type ReactorStatus, type TrackCapability, type FileRef } from "@reactor-team/js-sdk";
-import { describeCommands, type CommandInfo } from "./schema";
+import { describeCommands, type CommandInfo } from "./schema.js";
 
 export interface ModelInfo {
   model: string;
