@@ -1,7 +1,7 @@
 // A model-agnostic session: works with any Reactor model by reading what the model declares
 // at runtime (its tracks and commands) instead of hardcoding a model's API.
 import { Reactor, type ReactorStatus, type TrackCapability, type FileRef } from "@reactor-team/js-sdk";
-import { describeCommands, type CommandInfo } from "./schema.js";
+import { describeCommands, type CommandInfo } from "./schema";
 
 export interface ModelInfo {
   model: string;
@@ -33,7 +33,7 @@ export class ReactorThreeSession {
   private streams = new Map<string, MediaStream>();
   private trackListeners = new Set<Listener<[string, MediaStream]>>();
   private messageListeners = new Set<Listener<[Record<string, unknown>]>>();
-  private published = new Set<string>();
+  private published = new Map<string, MediaStreamTrack>();
 
   private constructor(model: string, apiUrl?: string) {
     this.model = model;
@@ -56,9 +56,15 @@ export class ReactorThreeSession {
   static async connect(opts: ConnectOptions): Promise<ReactorThreeSession> {
     const s = new ReactorThreeSession(opts.model, opts.apiUrl);
     const token = typeof opts.token === "string" ? opts.token : await opts.token();
-    await s.reactor.connect(token);
-    await until(() => s.status === "ready", opts.timeoutMs ?? 60_000, `${opts.model} to become ready`);
-    await s.refreshInfo(opts.timeoutMs ?? 20_000);
+    try {
+      await s.reactor.connect(token);
+      await until(() => s.status === "ready", opts.timeoutMs ?? 60_000, `${opts.model} to become ready`);
+      await s.refreshInfo(opts.timeoutMs ?? 20_000);
+    } catch (e) {
+      // A session that never became ready still holds a quota slot (and bills once it does).
+      await s.disconnect();
+      throw e;
+    }
     return s;
   }
 
@@ -97,9 +103,11 @@ export class ReactorThreeSession {
   /** Publish a media track on one of the model's input tracks (defaults to the first video input). */
   async publish(track: MediaStreamTrack, name = this.videoInput) {
     if (!name) throw new Error(`${this.model} declares no video input track`);
-    if (this.published.has(name)) return name;
+    const current = this.published.get(name);
+    if (current === track) return name;
+    if (current) await this.reactor.unpublishTrack(name).catch(() => {});
     await this.reactor.publishTrack(name, track);
-    this.published.add(name);
+    this.published.set(name, track);
     return name;
   }
 

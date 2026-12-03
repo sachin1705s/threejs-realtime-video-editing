@@ -8,11 +8,7 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["node"],
-    "paths": {
-      "threejs-realtime-video-editing": ["./src/index.ts"],
-      "threejs-realtime-video-editing/server": ["./src/server.ts"]
-    }
+    "types": ["node"]
   },
-  "include": ["src", "examples"]
+  "include": ["assets"]
 }

@@ -1,7 +1,7 @@
 // Model → model: restyle a still image with a video-editing model (SANA-Streaming by default)
 // and return the edited frame. Used to make EdenLive reference images from a text prompt.
-import { ReactorThreeSession } from "./session.js";
-import { grabFrame } from "./texture.js";
+import { ReactorThreeSession } from "./session";
+import { grabFrame } from "./texture";
 
 export interface RestyleOptions {
   image: Blob;
@@ -32,8 +32,8 @@ function stillTrack(bitmap: ImageBitmap) {
 
 async function onePass(opts: RestyleOptions, image: Blob): Promise<Blob> {
   const model = opts.model ?? "reactor/sana-streaming";
-  const src = stillTrack(await createImageBitmap(image));
   const s = await ReactorThreeSession.connect({ model, token: opts.token });
+  const src = stillTrack(await createImageBitmap(image));
   let chunks = 0;
   const off = s.onMessage((m) => {
     if (m.type === "chunk_complete") chunks += 1;

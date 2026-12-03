@@ -1,34 +1,17 @@
 {
   "name": "threejs-realtime-video-editing",
-  "version": "0.1.0",
-  "description": "Three.js meets real-time video editing models: stream a 3D scene into a Reactor model (EdenLive, SANA-Streaming, Vidu, X2) and get it back restyled, live.",
+  "private": true,
+  "description": "Claude skill: connect a Three.js scene to Reactor real-time video editing models (EdenLive, SANA-Streaming, Vidu S2-Editing, X2). This package.json exists only to typecheck the bundled code.",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./server": { "types": "./dist/server.d.ts", "import": "./dist/server.js" }
-  },
-  "files": ["dist", "src"],
-  "sideEffects": false,
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
-    "example": "vite examples/basic",
-    "prepublishOnly": "npm run build"
-  },
-  "peerDependencies": {
-    "@reactor-team/js-sdk": ">=3.5.0",
-    "three": ">=0.160.0"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@reactor-team/js-sdk": "^3.5.0",
     "@types/node": "^20.19.43",
     "@types/three": "^0.180.0",
     "three": "^0.180.0",
-    "typescript": "^5.9.3",
-    "vite": "^7.0.0"
-  },
-  "keywords": ["reactor", "three.js", "world-model", "webrtc", "edenlive", "sana"]
+    "typescript": "^5.9.3"
+  }
 }

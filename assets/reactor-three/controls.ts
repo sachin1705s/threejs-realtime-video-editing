@@ -1,6 +1,6 @@
 // Scene ↔ Model: map held keys to model commands. Works for any model: you name the command
 // and the data to send on press and on release (e.g. LingBot's persistent movement state).
-import type { ReactorThreeSession } from "./session.js";
+import type { ReactorThreeSession } from "./session";
 
 export interface KeyBinding {
   command: string;
@@ -12,7 +12,7 @@ export interface KeyBinding {
 export function bindKeys(session: ReactorThreeSession, map: Record<string, KeyBinding>, target: Window = window) {
   const held = new Set<string>();
   const send = (b: KeyBinding, data: Record<string, unknown>) =>
-    session.command(b.command, data).catch((e) => console.warn("[threejs-realtime-video-editing]", e.message));
+    session.command(b.command, data).catch((e) => console.warn("[reactor-three]", e.message));
   const down = (e: KeyboardEvent) => {
     const k = e.key.toLowerCase();
     const b = map[k];

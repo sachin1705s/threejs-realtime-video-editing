@@ -1,8 +1,8 @@
 // Presets are optional. The session works with any model on its own (connect → it describes
 // its tracks and commands → you call them). A preset only bundles the start-up sequence and
 // key bindings a model's docs recommend, so a demo can start it in one call.
-import type { KeyBinding } from "./controls.js";
-import { until, type ReactorThreeSession } from "./session.js";
+import type { KeyBinding } from "./controls";
+import { until, type ReactorThreeSession } from "./session";
 
 export interface PresetContext {
   /** Text describing the world or the edit. */
@@ -25,11 +25,20 @@ export interface Preset {
   keys?: Record<string, KeyBinding>;
 }
 
+const viduWatch = new WeakMap<ReactorThreeSession, () => void>();
+
 const hold = (command: string, param: string, value: string): KeyBinding => ({
   command,
   press: { [param]: value },
   release: { [param]: "idle" },
 });
+
+/**
+ * X2's documented whole-scene style-transfer prefix. On its own it changes little: follow it
+ * with one line saying what the scene should become (X2's guide suggests Simplified Chinese).
+ */
+export const X2_STYLE_PREFIX =
+  "视频风格变为参考图指定的风格\n人物、服装和背景统一采用参考图风格。保留原视频的构图、人物动作、空间位置和镜头运动。\n";
 
 export const PRESETS: Record<string, Preset> = {
   "reactor/eden-live": {
@@ -73,12 +82,15 @@ export const PRESETS: Record<string, Preset> = {
       if (!sceneTrack || !image) throw new Error("Vidu S2-Editing needs the scene track and a reference image");
       // The output track starts paused; resume it each time an edit goes live (per Vidu's docs).
       let phase = "";
-      s.onMessage((m) => {
+      // The listener stays for the session's life (later edits go live too); a restart replaces it.
+      viduWatch.get(s)?.();
+      const off = s.onMessage((m) => {
         if (m.type !== "session_state") return;
         const next = String(m.phase ?? "");
         if (next === "live" && phase !== "live") void s.reactor.resumeTrack("main_video").catch(() => {});
         phase = next;
       });
+      viduWatch.set(s, off);
       await s.publish(sceneTrack);
       await s.command("start_edit", { reference_image: await s.upload(image, "reference.png"), editing_type: "style_transfer" });
       await until(() => phase === "live" || phase === "failed", 90_000, "the Vidu edit to go live");
